@@ -10,7 +10,7 @@ class Player(pygame.sprite.Sprite):
         self.x = config.SCRN_WIDTH / 2
         self.y = config.SCRN_HEIGHT - 50
         self.speed = 2.5
-        self.bullets = pygame.sprite.Group()
+        self.bullets = pygame.sprite.GroupSingle()
 
     def move(self):
         keys = pygame.key.get_pressed()

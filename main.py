@@ -56,8 +56,8 @@ pygame.display.update()
 # Gameloop ------------------------------------------------------------------------------
 def game_loop():
 
-    game_variables = {"lives": 3, "score": 0}
     player = Player()
+    game_variables = {"lives": 3, "score": 0}
 
     # text setup
     lives_text, livestext_rect, score_text, scoretext_rect = update_game_text(
@@ -97,6 +97,8 @@ def game_loop():
         # draw barriers
         for b in barrier_list:
             b.draw_barrier(surface=screen)
+            if player.bullets:
+                player.bullets.sprite.detect_collisions(b.sub_blocks)
 
         # render screen contents
         pygame.display.update()
