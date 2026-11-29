@@ -148,7 +148,3 @@ class Grid:
 
 
 
-# print(f"invader size: {invader_w}x{invader_h}, gaps: {gap_x}x{gap_y}, start position: ({grid_x}, {grid_y})")
-#
-# mygrid = Grid()
-# mygrid.stdout()
