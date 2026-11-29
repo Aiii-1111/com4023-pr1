@@ -53,7 +53,6 @@ class Invader1(Invader):
         self.rect.center = (self.x, self.y)
         self.img = pygame.transform.scale(self.img, (42, 42))
         screen_in.blit(self.img, self.rect)
-        # pygame.draw.circle(screen,pygame.Color(255,0,0), (self.x, self.y), invader_h / 4, width=0)
 
 
 class Invader2(Invader):
