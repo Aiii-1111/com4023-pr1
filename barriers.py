@@ -25,7 +25,6 @@ class BarrierBlock(pygame.sprite.Sprite):
 class Barrier:
     # barriers made up of several "blocks" made using the pygame sprite class
     def __init__(self, x: int, y: int):
-        # self.group =
         # coordinates for the bottom left corner of a whole barrier cluster
         self.__x_anchor = x
         self.__y_anchor = y
@@ -49,7 +48,6 @@ class Barrier:
             for x in range(len(self.shape[y])):
                 if self.shape[y][x]:
                     new_block = BarrierBlock(rect_x, rect_y)
-                    # self.sub_blocks.append(new_block)
                     self.sub_blocks.add(new_block)
                 rect_x += block_size
 

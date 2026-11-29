@@ -24,11 +24,11 @@ class Player(pygame.sprite.Sprite):
         bullet_y = self.y - 20
         self.bullets.add(Bullet(bullet_x, bullet_y))
 
-    def update_bullets(self):
+    def update_bullet(self):
         for bullet in self.bullets:
-            bullet.move()
+            self.bullets.sprite.move()
             if bullet.y < -15:
-                self.bullets.remove(bullet)
+                self.bullets.sprite.kill()
 
     def draw(self, screen):
         pygame.draw.rect(screen, config.SPRITE_COLOUR, (self.x, self.y, 50, 30))
