@@ -4,12 +4,13 @@ import config
 from bullet import Bullet
 
 
-class Player:
+class Player(pygame.sprite.Sprite):
     def __init__(self):
+        super().__init__()
         self.x = config.SCRN_WIDTH / 2
         self.y = config.SCRN_HEIGHT - 50
         self.speed = 2.5
-        self.bullets = []
+        self.bullets = pygame.sprite.Group()
 
     def move(self):
         keys = pygame.key.get_pressed()
@@ -21,10 +22,10 @@ class Player:
     def shoot(self):
         bullet_x = self.x + 22
         bullet_y = self.y - 20
-        self.bullets.append(Bullet(bullet_x, bullet_y))
+        self.bullets.add(Bullet(bullet_x, bullet_y))
 
     def update_bullets(self):
-        for bullet in self.bullets[:]:
+        for bullet in self.bullets:
             bullet.move()
             if bullet.y < -15:
                 self.bullets.remove(bullet)
