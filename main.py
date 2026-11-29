@@ -3,23 +3,10 @@ import pygame
 import barriers
 import config
 import invaders
-import importlib ### Ignore this, it will be removed
-import sys
-
-##########################
-### This is purely for me because my computer keeps caching
-### some pygame renders / objects every time I run it
-if pygame.get_init():
-    pygame.quit()
-
-importlib.reload(config)
-importlib.reload(invaders)
-##########################
 
 
 ############### Setup
 # 4:3 aspect ratio in 1080p
-# Updated this to use a config.py so variables can be accessed by any .py file
 SCRN_HEIGHT = config.SCRN_HEIGHT
 SCRN_WIDTH = config.SCRN_WIDTH
 # for placing score and life text
@@ -102,7 +89,6 @@ def game_loop():
 
         grid.render(screen)
         grid.trigger_move(tickCount)
-        # grid.stdout()
         #render screen contents
         # draw barriers
         for b in barrier_list:
