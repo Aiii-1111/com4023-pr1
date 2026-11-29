@@ -1,14 +1,12 @@
+# Imports --------------------------------------------------------------------------
 import pygame
 
 import barriers
-
-# import bullet
 import config
 import invaders
-
 from player import Player
 
-############### Setup
+# Setup ------------------------------------------------------------------------------
 # 4:3 aspect ratio in 1080p
 SCRN_HEIGHT = config.SCRN_HEIGHT
 SCRN_WIDTH = config.SCRN_WIDTH
@@ -24,37 +22,26 @@ SPRITE_COLOUR = config.SPRITE_COLOUR
 pygame.init()
 pygame.display.set_caption("Space Invaders")
 clock = pygame.time.Clock()
-screen  = pygame.display.set_mode((SCRN_WIDTH,SCRN_HEIGHT))
+screen = pygame.display.set_mode((SCRN_WIDTH, SCRN_HEIGHT))
 screen.fill(BG_COLOUR)
 
+# initialise invaders grid
+grid = invaders.Grid()
 
 # setting up text to show score & lives
-game_font = pygame.font.Font("assets/Silkscreen-Regular.ttf", 30)
+game_font_large = pygame.font.Font("assets/Silkscreen-Regular.ttf", 70)
+game_font_regular = pygame.font.Font("assets/Silkscreen-Regular.ttf", 30)
 
-lives = 3
-score = 0
-
-lives_text = game_font.render(f"Lives: {lives}", True, TEXT_COLOUR, BG_COLOUR)
-livestext_rect = lives_text.get_rect()
-livestext_rect.center = (TEXT_HORIZ_PADDING, TEXT_VERT_PADDING)
-
-score_text = game_font.render(f"Score: {score}", True, TEXT_COLOUR, BG_COLOUR)
-scoretext_rect = score_text.get_rect()
-scoretext_rect.center = (SCRN_WIDTH-TEXT_HORIZ_PADDING, TEXT_VERT_PADDING)
-grid = invaders.Grid()
-############### Gameloop
-running = True
 
 def update_game_text(game_variables):
-    # setting up text to show score & lives
 
-    lives_text = game_font.render(
+    lives_text = game_font_regular.render(
         f"Lives: {game_variables['lives']}", True, TEXT_COLOUR, BG_COLOUR
     )
     livestext_rect = lives_text.get_rect()
     livestext_rect.center = (TEXT_HORIZ_PADDING, TEXT_VERT_PADDING)
 
-    score_text = game_font.render(
+    score_text = game_font_regular.render(
         f"Score: {game_variables['score']}", True, TEXT_COLOUR, BG_COLOUR
     )
     scoretext_rect = score_text.get_rect()
@@ -66,7 +53,7 @@ def update_game_text(game_variables):
 pygame.display.update()
 
 
-############### Gameloop
+# Gameloop ------------------------------------------------------------------------------
 def game_loop():
 
     game_variables = {"lives": 3, "score": 0}
@@ -94,17 +81,18 @@ def game_loop():
         screen.blit(lives_text, livestext_rect)
         screen.blit(score_text, scoretext_rect)
 
+        # draw and move enemies
         grid.render(screen)
         grid.trigger_move(tickCount)
-        #render screen contents
+
         # draw and move player
         player.move()
         player.draw(screen)
 
         # draw and move bullets
-        for bullet in player.bullets:
-            bullet.move()
-            bullet.draw(screen)
+        for b in player.bullets:
+            b.move()
+            b.draw(screen)
 
         # draw barriers
         for b in barrier_list:
@@ -127,17 +115,22 @@ def game_loop():
 
 # create text saying "GAME OVER" & allow retry
 def show_game_over():
-    gameover_text = game_font.render(
-        "GAME OVER\n\npress any key to retry", True, TEXT_COLOUR, BG_COLOUR
-    )
+    gameover_text = game_font_large.render("GAME OVER\n", True, TEXT_COLOUR, BG_COLOUR)
     gameover_rect = gameover_text.get_rect()
     gameover_rect.center = (int(SCRN_WIDTH / 2), int(SCRN_HEIGHT / 2))
+
+    restart_text = game_font_regular.render(
+        "\npress any key to retry", True, TEXT_COLOUR, BG_COLOUR
+    )
+    restartext_rect = restart_text.get_rect()
+    restartext_rect.center = (int(SCRN_WIDTH / 2), int(SCRN_HEIGHT / 2) + 100)
 
     gameover = True
 
     while gameover:
         screen.fill(BG_COLOUR)
         screen.blit(gameover_text, gameover_rect)
+        screen.blit(restart_text, restartext_rect)
         pygame.display.update()
 
         for event in pygame.event.get():
