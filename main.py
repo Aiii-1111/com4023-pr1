@@ -4,6 +4,8 @@ import barriers
 
 # import bullet
 import config
+import invaders
+
 from player import Player
 
 ############### Setup
@@ -22,11 +24,26 @@ SPRITE_COLOUR = config.SPRITE_COLOUR
 pygame.init()
 pygame.display.set_caption("Space Invaders")
 clock = pygame.time.Clock()
-screen = pygame.display.set_mode((SCRN_WIDTH, SCRN_HEIGHT))
+screen  = pygame.display.set_mode((SCRN_WIDTH,SCRN_HEIGHT))
 screen.fill(BG_COLOUR)
 
+
+# setting up text to show score & lives
 game_font = pygame.font.Font("assets/Silkscreen-Regular.ttf", 30)
 
+lives = 3
+score = 0
+
+lives_text = game_font.render(f"Lives: {lives}", True, TEXT_COLOUR, BG_COLOUR)
+livestext_rect = lives_text.get_rect()
+livestext_rect.center = (TEXT_HORIZ_PADDING, TEXT_VERT_PADDING)
+
+score_text = game_font.render(f"Score: {score}", True, TEXT_COLOUR, BG_COLOUR)
+scoretext_rect = score_text.get_rect()
+scoretext_rect.center = (SCRN_WIDTH-TEXT_HORIZ_PADDING, TEXT_VERT_PADDING)
+grid = invaders.Grid()
+############### Gameloop
+running = True
 
 def update_game_text(game_variables):
     # setting up text to show score & lives
@@ -59,6 +76,7 @@ def game_loop():
     lives_text, livestext_rect, score_text, scoretext_rect = update_game_text(
         game_variables
     )
+    tickCount = 0
 
     # setting up barriers
     barrier_x = SCRN_WIDTH / 8
@@ -70,11 +88,15 @@ def game_loop():
         barrier_x += SCRN_WIDTH / 5
 
     while game_variables["lives"] > 0:
+        tickCount += 1
         # fill screen and add text
         screen.fill(BG_COLOUR)
         screen.blit(lives_text, livestext_rect)
         screen.blit(score_text, scoretext_rect)
 
+        grid.render(screen)
+        grid.trigger_move(tickCount)
+        #render screen contents
         # draw and move player
         player.move()
         player.draw(screen)
