@@ -97,6 +97,7 @@ def game_loop():
         # draw barriers
         for b in barrier_list:
             b.draw_barrier(surface=screen)
+            # detect player bullet collisions
             if player.bullets:
                 player.bullets.sprite.detect_collisions(b.sub_blocks)
 

@@ -14,12 +14,13 @@ class BarrierBlock(pygame.sprite.Sprite):
 
     def take_damage(self):
         self.health -= 1
+        if self.health >= 1:
+            self.image = pygame.image.load(
+                f"assets/barrierSprites/health{self.health}.png"
+            )
 
-        self.image = pygame.image.load(f"assets/barrierSprites/health{self.health}.png")
-
-        if self.health == 0:
+        elif self.health < 1:
             self.kill()
-            print("block destroyed")
 
 
 class Barrier:
