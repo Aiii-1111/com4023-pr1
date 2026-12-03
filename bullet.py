@@ -1,5 +1,7 @@
 import pygame
 
+import config
+
 
 class Bullet(pygame.sprite.Sprite):
     def __init__(self, x, y):
@@ -17,9 +19,8 @@ class Bullet(pygame.sprite.Sprite):
         pygame.draw.rect(screen, self.colour, self.rect)
 
         # kill a bullet when it leaves the screen
-        if self.rect.y <= 0 or self.rect.y >= 1200:
+        if self.rect.y <= 0 or self.rect.y >= config.SCRN_HEIGHT:
             self.kill()
-            print("bullet left scrn")
 
     def detect_collisions(self, group):
         hit_list = pygame.sprite.spritecollide(self, group, False)
@@ -27,6 +28,6 @@ class Bullet(pygame.sprite.Sprite):
             self.kill()
             for obj in hit_list:
                 obj.take_damage()
-        return hit_list
+        print(hit_list)
 
     # the bullet list is being stored in player.py

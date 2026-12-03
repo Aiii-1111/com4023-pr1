@@ -33,6 +33,8 @@ grid_x = (
 ) // 2  # middle of the grid is middle of the screen
 grid_y = int(config.SCRN_HEIGHT * 0.1)  # 10% down the screen
 
+# create a sprite group for all invaders
+
 
 class Invader(pygame.sprite.Sprite):
     def __init__(self):
@@ -54,6 +56,10 @@ class Invader(pygame.sprite.Sprite):
             invader_h / 4,
             width=0,
         )
+
+    def take_damage(self):
+        self.kill()
+        print("invader shot")
 
 
 class Invader1(Invader):
@@ -107,18 +113,22 @@ class Grid:
         self.tick = 0
         self.moveCount = 0
         self.grid = np.empty((ROWS, COLS), dtype=object)
+        self.group = pygame.sprite.Group()
         for r in range(1):
             for c in range(COLS):
                 self.grid[r, c] = Invader3()
                 self.grid[r, c].set_pos(c + self.stepx, r + self.stepy)
+                self.group.add(self.grid[r, c])
         for r in range(1, 3):
             for c in range(COLS):
                 self.grid[r, c] = Invader2()
                 self.grid[r, c].set_pos(c + self.stepx, r + self.stepy)
+                self.group.add(self.grid[r, c])
         for r in range(3, 5):
             for c in range(COLS):
                 self.grid[r, c] = Invader1()
                 self.grid[r, c].set_pos(c + self.stepx, r + self.stepy)
+                self.group.add(self.grid[r, c])
         # self.stepx = invader_w + gap_x
         # self.stepy = invader_h + gap_y
 

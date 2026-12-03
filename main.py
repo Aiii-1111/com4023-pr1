@@ -25,24 +25,21 @@ clock = pygame.time.Clock()
 screen = pygame.display.set_mode((SCRN_WIDTH, SCRN_HEIGHT))
 screen.fill(BG_COLOUR)
 
-# initialise invaders grid
-grid = invaders.Grid()
-
 # setting up text to show score & lives
 game_font_large = pygame.font.Font("assets/Silkscreen-Regular.ttf", 70)
 game_font_regular = pygame.font.Font("assets/Silkscreen-Regular.ttf", 30)
 
 
-def update_game_text(game_variables):
+def update_game_text(player, score):
 
     lives_text = game_font_regular.render(
-        f"Lives: {game_variables['lives']}", True, TEXT_COLOUR, BG_COLOUR
+        f"Lives: {player.health}", True, TEXT_COLOUR, BG_COLOUR
     )
     livestext_rect = lives_text.get_rect()
     livestext_rect.center = (TEXT_HORIZ_PADDING, TEXT_VERT_PADDING)
 
     score_text = game_font_regular.render(
-        f"Score: {game_variables['score']}", True, TEXT_COLOUR, BG_COLOUR
+        f"Score: {score}", True, TEXT_COLOUR, BG_COLOUR
     )
     scoretext_rect = score_text.get_rect()
     scoretext_rect.center = (SCRN_WIDTH - TEXT_HORIZ_PADDING, TEXT_VERT_PADDING)
@@ -53,17 +50,18 @@ def update_game_text(game_variables):
 pygame.display.update()
 
 
-# Gameloop ------------------------------------------------------------------------------
+# Game methods ------------------------------------------------------------------------------
 def game_loop():
 
+    # game setup ----------------------------------
     player = Player()
-    game_variables = {"lives": 3, "score": 0}
 
     # text setup
-    lives_text, livestext_rect, score_text, scoretext_rect = update_game_text(
-        game_variables
-    )
+    lives_text, livestext_rect, score_text, scoretext_rect = update_game_text(player, 0)
     tickCount = 0
+
+    # initialise invaders grid
+    grid = invaders.Grid()
 
     # setting up barriers
     barrier_x = SCRN_WIDTH / 8
@@ -74,7 +72,8 @@ def game_loop():
         barrier_list[i].new_barrier_cluster()
         barrier_x += SCRN_WIDTH / 5
 
-    while game_variables["lives"] > 0:
+    # Gameloop ----------------------------------
+    while player.health > 0:
         tickCount += 1
         # fill screen and add text
         screen.fill(BG_COLOUR)
@@ -84,15 +83,16 @@ def game_loop():
         # draw and move enemies
         grid.render(screen)
         grid.trigger_move(tickCount)
+        # check player bullet collisions
+        if player.bullets:
+            player.bullets.sprite.detect_collisions(grid.group)
 
         # draw and move player
-        player.move()
-        player.draw(screen)
+        player.update(screen)
 
         # draw and move bullets
-        for b in player.bullets:
-            b.move()
-            b.draw(screen)
+        if player.bullets:
+            player.bullets.sprite.update(screen)
 
         # draw barriers
         for b in barrier_list:
