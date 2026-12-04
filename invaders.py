@@ -4,7 +4,8 @@ import numpy as np
 import pygame
 
 import config
-
+from random import randint
+from bullet import Bullet
 ROWS = config.INV_ROWS
 COLS = config.INV_COLS
 screen = pygame.display.set_mode((config.SCRN_WIDTH, config.SCRN_HEIGHT))
@@ -61,6 +62,12 @@ class Invader(pygame.sprite.Sprite):
         self.kill()
         self.dead = True
         print("invader shot")
+    def shoot(self):
+        # only allow the enemies to shoot 3 bullets at a time
+        if (len(Bullet.invader_bullets) < 3):
+            bullet_x = self.x + 8
+            bullet_y = self.y - 10
+            Bullet.invader_bullets.add(Bullet(bullet_x, bullet_y))
 
 
 class Invader1(Invader):
@@ -168,6 +175,14 @@ class Grid:
                     self.stepx += 0.5 * self.direction
                     # print(f"stepx = {self.stepx}")
                     self.move()
+    def trigger_shoot(self, tick=0):
+        # print(f"{self.tick}")
+        self.tick = tick
+        randomInteger = randint(0, len(self.group) - 1)
+        randInvader = list(self.group)[randomInteger]
+        if not (self.tick % 90):
+            print(f"In tick range {self.tick}")
+            randInvader.shoot()
 
     def render(self, screen_in):
         for a in self.grid:
