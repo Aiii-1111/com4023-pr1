@@ -18,7 +18,7 @@ class Player(pygame.sprite.Sprite):
         keys = pygame.key.get_pressed()
         if keys[pygame.K_LEFT] and self.x > 0:
             self.x -= self.speed
-        if keys[pygame.K_RIGHT] and self.x < 750:
+        if keys[pygame.K_RIGHT] and self.x < config.SCRN_WIDTH - 50:
             self.x += self.speed
 
     def shoot(self):
