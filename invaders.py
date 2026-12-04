@@ -38,25 +38,24 @@ grid_y = int(config.SCRN_HEIGHT * 0.1)  # 10% down the screen
 
 
 class Invader(pygame.sprite.Sprite):
-    def __init__(self):
+    def __init__(self, x, y, image_path, points):
         super().__init__()
-        self.x = 0
-        self.y = 0
+        self.x = x
+        self.y = y
         self.dead = False
+        self.image = pygame.transform.scale(
+            pygame.image.load(os.path.join(image_path)), (42, 42)
+        )
+        self.points = points
 
     def set_pos(self, x, y):
         self.x = (grid_x + x * (invader_w + gap_x))
         self.y = (grid_y + y * (invader_h + gap_y))
 
     def render(self, screen_in):
-        # self.rect.center = (self.x, self.y)
-        pygame.draw.circle(
-            screen,
-            pygame.Color(255, 255, 255, 255),
-            (self.x, self.y),
-            invader_h / 4,
-            width=0,
-        )
+        if not self.dead:
+            self.rect.center = (self.x, self.y)
+            screen_in.blit(self.image, self.rect)
 
     def take_damage(self):
         self.kill()
@@ -71,47 +70,21 @@ class Invader(pygame.sprite.Sprite):
 
 
 class Invader1(Invader):
-    def __init__(self):
-        super().__init__()
-        self.points = 10
-        self.img = pygame.image.load(os.path.join("assets/Invaders/enemy1.png"))
-        self.rect = self.img.get_rect()
-        # print(f"{self.rect}")
-
-    def render(self, screen_in):
-        if not self.dead:
-            self.rect.center = (self.x, self.y)
-            self.img = pygame.transform.scale(self.img, (42, 42))
-            screen_in.blit(self.img, self.rect)
+    def __init__(self, x, y, image="assets/Invaders/enemy1.png", points=10):
+        super().__init__(x, y, image, points)
+        self.rect = self.image.get_rect()
 
 
 class Invader2(Invader):
-    def __init__(self):
-        super().__init__()
-        self.points = 20
-        self.img = pygame.image.load(os.path.join("assets/Invaders/enemy2.png"))
-        self.rect = self.img.get_rect()
-
-    def render(self, screen_in):
-        if not self.dead:
-            self.rect.center = (self.x, self.y)
-            self.img = pygame.transform.scale(self.img, (42, 42))
-            screen_in.blit(self.img, self.rect)
+    def __init__(self, x, y, image="assets/Invaders/enemy2.png", points=20):
+        super().__init__(x, y, image, points)
+        self.rect = self.image.get_rect()
 
 
 class Invader3(Invader):
-    def __init__(self):
-        super().__init__()
-        self.points = 40
-        self.img = pygame.image.load(os.path.join("assets/Invaders/enemy3.png"))
-        self.rect = self.img.get_rect()
-
-    def render(self, screen_in):
-        if not self.dead:
-            self.rect.center = (self.x, self.y)
-            self.img = pygame.transform.scale(self.img, (42, 42))
-            screen_in.blit(self.img, self.rect)
-
+    def __init__(self, x, y, image="assets/Invaders/enemy3.png", points=40):
+        super().__init__(x, y, image, points)
+        self.rect = self.image.get_rect()
 
 
 class Grid:
@@ -126,22 +99,23 @@ class Grid:
         self.moveCount = 0
         self.grid = np.empty((ROWS, COLS), dtype=object)
         self.group = pygame.sprite.Group()
+
+        # place invaders inside grid
         for r in range(1):
             for c in range(COLS):
-                self.grid[r, c] = Invader3()
-                self.grid[r, c].set_pos(c + self.stepx, r + self.stepy)
+                self.grid[r, c] = Invader3(c + self.stepx, r + self.stepy)
+                # self.grid[r, c].set_pos(c + self.stepx, r + self.stepy)
                 self.group.add(self.grid[r, c])
         for r in range(1, 3):
             for c in range(COLS):
-                self.grid[r, c] = Invader2()
-                self.grid[r, c].set_pos(c + self.stepx, r + self.stepy)
+                self.grid[r, c] = Invader2(c + self.stepx, r + self.stepy)
+                # self.grid[r, c].set_pos(c + self.stepx, r + self.stepy)
                 self.group.add(self.grid[r, c])
         for r in range(3, 5):
             for c in range(COLS):
-                self.grid[r, c] = Invader1()
-                self.grid[r, c].set_pos(c + self.stepx, r + self.stepy)
+                self.grid[r, c] = Invader1(c + self.stepx, r + self.stepy)
+                # self.grid[r, c].set_pos(c + self.stepx, r + self.stepy)
                 self.group.add(self.grid[r, c])
-
 
     def speedup(self):
         if self.speed >= 3:
@@ -186,13 +160,7 @@ class Grid:
             print(f"In tick range {self.tick}")
             randInvader.shoot()
 
-    def render(self, screen_in):
+    def render_all(self, screen_in):
         for a in self.grid:
             for b in a:
                 b.render(screen_in)
-
-    def stdout(self):
-        print(self.grid)
-        for r in self.grid:
-            for c in r:
-                print(c.x, c.y)
