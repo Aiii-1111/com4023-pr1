@@ -14,8 +14,8 @@ screen = pygame.display.set_mode((config.SCRN_WIDTH, config.SCRN_HEIGHT))
 ### Screen Dimension / Grid Dimension
 # grid_width_ratio = 256 / 176
 # grid_height_ratio = 224 / 80
-pre_grid_width = config.SCRN_WIDTH * 0.6
-pre_grid_height = config.SCRN_HEIGHT * 0.25
+pre_grid_width = config.SCRN_WIDTH * 0.65
+pre_grid_height = config.SCRN_HEIGHT * 0.30
 
 # Calculates the size for the invaders based on how many chunks the grid needs to be divided into
 ## assume gaps are 33% invader width
@@ -45,8 +45,8 @@ class Invader(pygame.sprite.Sprite):
         self.dead = False
 
     def set_pos(self, x, y):
-        self.x = grid_x + x * (invader_w + gap_x)
-        self.y = grid_y + y * (invader_h + gap_y)
+        self.x = (grid_x + x * (invader_w + gap_x))
+        self.y = (grid_y + y * (invader_h + gap_y))
 
     def render(self, screen_in):
         # self.rect.center = (self.x, self.y)
@@ -118,7 +118,7 @@ class Grid:
     def __init__(self):
         self.direction = 1
         self.speed = 1
-        self.stepx = 0
+        self.stepx = -0.1
         self.stepy = (
             1  ## I am moving this down one just because the grid starts too high
         )
@@ -150,8 +150,8 @@ class Grid:
             self.speed += 1
 
     def move(self):
-        if (self.moveCount == 8) or (
-            (self.moveCount - 8) % 16 == 0
+        if (self.moveCount == 6) or (
+            (self.moveCount - 6) % 12 == 0
         ):  ## Only when the invader reaches the edge will the group go down
             self.stepy += 1
             self.stepx -= (
@@ -171,7 +171,7 @@ class Grid:
         self.tick = tick
         match self.speed:
             case 1:
-                if self.tick % 55 == 0:
+                if self.tick % 65 == 0:
                     self.stepx += 0.5 * self.direction
                     # print(f"stepx = {self.stepx}")
                     self.move()
