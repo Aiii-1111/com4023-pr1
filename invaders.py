@@ -124,7 +124,8 @@ class Grid:
             self.speed += 1
 
     def move(self):
-        if len(self.group) < 30:
+        if (len(self.group) < 30) and (self.speed != 2):
+            print("Speeding up")
             self.speed = self.speed * 2
         if (self.moveCount == 6) or (
             (self.moveCount - 6) % 12 == 0
@@ -145,12 +146,10 @@ class Grid:
     def trigger_move(self, tick=0):
 
         self.tick = tick
-        match self.speed:
-            case 1:
-                if self.tick % (65 // self.speed) == 0:
-                    self.stepx += 0.5 * self.direction
+        if self.tick % (65 // self.speed) == 0:
+            self.stepx += 0.5 * self.direction
                     # print(f"stepx = {self.stepx}")
-                    self.move()
+            self.move()
     def trigger_shoot(self, tick=0):
         # print(f"{self.tick}")
         self.tick = tick

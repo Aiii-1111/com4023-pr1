@@ -43,7 +43,7 @@ class Bullet(pygame.sprite.Sprite):
 
     @classmethod
     def detect_playerbullet_collisions(
-        cls, player: pygame.sprite.Sprite, invaders: pygame.sprite.Group, barriers: list
+        cls, invaders: pygame.sprite.Group, barriers: list
     ) -> None:
         hits = []
         # player bullets & invaders
