@@ -91,7 +91,7 @@ class Grid:
     def __init__(self):
         self.direction = 1
         self.speed = 1
-        self.stepx = -0.1
+        self.stepx = 0.1
         self.stepy = (
             1  ## I am moving this down one just because the grid starts too high
         )
