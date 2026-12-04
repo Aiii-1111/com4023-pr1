@@ -81,7 +81,7 @@ def game_loop():
                 pygame.quit()
             # allow player to shoot
             if event.type == pygame.KEYDOWN:  # noqa: SIM102
-                if (event.key == pygame.K_SPACE):
+                if event.key == pygame.K_SPACE:
                     player.shoot()
 
         tickCount += 1
@@ -92,13 +92,16 @@ def game_loop():
         screen.blit(score_text, scoretext_rect)
 
         # update all objects
-        bullet.Bullet.detect_playerbullet_collisions(player, grid.group, barrier_list)
         bullet.Bullet.update(screen)
         grid.trigger_move(tickCount)
         player.update(screen)  # also draws the player
 
+        # detect collisions
+        bullet.Bullet.detect_playerbullet_collisions(grid.group, barrier_list)
+        # bullet.Bullet.detect_invaderbullet_collisions(player, barrier_list)
+
         # draw all objects
-        grid.render(screen)
+        grid.render_all(screen)
         for b in barrier_list:
             b.draw_barrier(surface=screen)
 
