@@ -4,7 +4,8 @@ import numpy as np
 import pygame
 
 import config
-
+from random import randint
+from bullet import Bullet
 ROWS = config.INV_ROWS
 COLS = config.INV_COLS
 screen = pygame.display.set_mode((config.SCRN_WIDTH, config.SCRN_HEIGHT))
@@ -13,8 +14,8 @@ screen = pygame.display.set_mode((config.SCRN_WIDTH, config.SCRN_HEIGHT))
 ### Screen Dimension / Grid Dimension
 # grid_width_ratio = 256 / 176
 # grid_height_ratio = 224 / 80
-pre_grid_width = config.SCRN_WIDTH * 0.6
-pre_grid_height = config.SCRN_HEIGHT * 0.25
+pre_grid_width = config.SCRN_WIDTH * 0.65
+pre_grid_height = config.SCRN_HEIGHT * 0.30
 
 # Calculates the size for the invaders based on how many chunks the grid needs to be divided into
 ## assume gaps are 33% invader width
@@ -48,8 +49,8 @@ class Invader(pygame.sprite.Sprite):
         self.points = points
 
     def set_pos(self, x, y):
-        self.x = grid_x + x * (invader_w + gap_x)
-        self.y = grid_y + y * (invader_h + gap_y)
+        self.x = (grid_x + x * (invader_w + gap_x))
+        self.y = (grid_y + y * (invader_h + gap_y))
 
     def render(self, screen_in):
         if not self.dead:
@@ -59,6 +60,13 @@ class Invader(pygame.sprite.Sprite):
     def take_damage(self):
         self.kill()
         self.dead = True
+        print("invader shot")
+    def shoot(self):
+        # only allow the enemies to shoot 3 bullets at a time
+        if (len(Bullet.invader_bullets) < 3):
+            bullet_x = self.x + 8
+            bullet_y = self.y - 10
+            Bullet.invader_bullets.add(Bullet(bullet_x, bullet_y))
 
 
 class Invader1(Invader):
@@ -83,7 +91,7 @@ class Grid:
     def __init__(self):
         self.direction = 1
         self.speed = 1
-        self.stepx = 0
+        self.stepx = -0.1
         self.stepy = (
             1  ## I am moving this down one just because the grid starts too high
         )
@@ -116,8 +124,11 @@ class Grid:
             self.speed += 1
 
     def move(self):
-        if (self.moveCount == 8) or (
-            (self.moveCount - 8) % 16 == 0
+        if (len(self.group) < 30) and (self.speed != 2):
+            print("Speeding up")
+            self.speed = self.speed * 2
+        if (self.moveCount == 6) or (
+            (self.moveCount - 6) % 12 == 0
         ):  ## Only when the invader reaches the edge will the group go down
             self.stepy += 1
             self.stepx -= (
@@ -135,12 +146,18 @@ class Grid:
     def trigger_move(self, tick=0):
 
         self.tick = tick
-        match self.speed:
-            case 1:
-                if self.tick % 55 == 0:
-                    self.stepx += 0.5 * self.direction
+        if self.tick % (65 // self.speed) == 0:
+            self.stepx += 0.5 * self.direction
                     # print(f"stepx = {self.stepx}")
-                    self.move()
+            self.move()
+    def trigger_shoot(self, tick=0):
+        # print(f"{self.tick}")
+        self.tick = tick
+        randomInteger = randint(0, len(self.group) - 1)
+        randInvader = list(self.group)[randomInteger]
+        if not (self.tick % 90):
+            print(f"In tick range {self.tick}")
+            randInvader.shoot()
 
     def render_all(self, screen_in):
         for a in self.grid:

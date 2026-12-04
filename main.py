@@ -94,6 +94,7 @@ def game_loop():
         # update all objects
         bullet.Bullet.update(screen)
         grid.trigger_move(tickCount)
+        grid.trigger_shoot(tickCount)
         player.update(screen)  # also draws the player
 
         # detect collisions
