@@ -81,8 +81,9 @@ def game_loop():
                 pygame.quit()
             # allow player to shoot
             if event.type == pygame.KEYDOWN:  # noqa: SIM102
-                if event.key == pygame.K_SPACE:
+                if (event.key == pygame.K_SPACE) or (event.key == pygame.K_r):
                     player.shoot()
+                    print("AAAAAAAAAAAAAAAAAAAAAA")
 
         tickCount += 1
 

@@ -71,9 +71,10 @@ class Invader1(Invader):
         print(f"{self.rect}")
 
     def render(self, screen_in):
-        self.rect.center = (self.x, self.y)
-        self.img = pygame.transform.scale(self.img, (42, 42))
-        screen_in.blit(self.img, self.rect)
+        if not self.dead:
+            self.rect.center = (self.x, self.y)
+            self.img = pygame.transform.scale(self.img, (42, 42))
+            screen_in.blit(self.img, self.rect)
 
 
 class Invader2(Invader):
@@ -84,9 +85,10 @@ class Invader2(Invader):
         self.rect = self.img.get_rect()
 
     def render(self, screen_in):
-        self.rect.center = (self.x, self.y)
-        self.img = pygame.transform.scale(self.img, (42, 42))
-        screen_in.blit(self.img, self.rect)
+        if not self.dead:
+            self.rect.center = (self.x, self.y)
+            self.img = pygame.transform.scale(self.img, (42, 42))
+            screen_in.blit(self.img, self.rect)
 
 
 class Invader3(Invader):
@@ -97,9 +99,10 @@ class Invader3(Invader):
         self.rect = self.img.get_rect()
 
     def render(self, screen_in):
-        self.rect.center = (self.x, self.y)
-        self.img = pygame.transform.scale(self.img, (42, 42))
-        screen_in.blit(self.img, self.rect)
+        if not self.dead:
+            self.rect.center = (self.x, self.y)
+            self.img = pygame.transform.scale(self.img, (42, 42))
+            screen_in.blit(self.img, self.rect)
 
 
 class Grid:
