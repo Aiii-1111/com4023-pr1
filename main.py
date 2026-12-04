@@ -81,9 +81,8 @@ def game_loop():
                 pygame.quit()
             # allow player to shoot
             if event.type == pygame.KEYDOWN:  # noqa: SIM102
-                if (event.key == pygame.K_SPACE) or (event.key == pygame.K_r):
+                if (event.key == pygame.K_SPACE):
                     player.shoot()
-                    print("AAAAAAAAAAAAAAAAAAAAAA")
 
         tickCount += 1
 
@@ -106,7 +105,6 @@ def game_loop():
         # render screen contents
         pygame.display.update()
         clock.tick(60)
-
     show_game_over()
 
 

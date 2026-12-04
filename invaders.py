@@ -59,6 +59,7 @@ class Invader(pygame.sprite.Sprite):
 
     def take_damage(self):
         self.kill()
+        self.dead = True
         print("invader shot")
 
 
@@ -68,7 +69,7 @@ class Invader1(Invader):
         self.points = 10
         self.img = pygame.image.load(os.path.join("assets/Invaders/enemy1.png"))
         self.rect = self.img.get_rect()
-        print(f"{self.rect}")
+        # print(f"{self.rect}")
 
     def render(self, screen_in):
         if not self.dead:
@@ -105,6 +106,7 @@ class Invader3(Invader):
             screen_in.blit(self.img, self.rect)
 
 
+
 class Grid:
     def __init__(self):
         self.direction = 1
@@ -132,8 +134,7 @@ class Grid:
                 self.grid[r, c] = Invader1()
                 self.grid[r, c].set_pos(c + self.stepx, r + self.stepy)
                 self.group.add(self.grid[r, c])
-        # self.stepx = invader_w + gap_x
-        # self.stepy = invader_h + gap_y
+
 
     def speedup(self):
         if self.speed >= 3:
@@ -156,7 +157,7 @@ class Grid:
             for c in range(COLS):
                 self.grid[r, c].set_pos(c + self.stepx, r + self.stepy)
         self.moveCount += 1
-        print(f"move count is {self.moveCount}")
+        # print(f"move count is {self.moveCount}")
 
     def trigger_move(self, tick=0):
 
@@ -165,7 +166,7 @@ class Grid:
             case 1:
                 if self.tick % 55 == 0:
                     self.stepx += 0.5 * self.direction
-                    print(f"stepx = {self.stepx}")
+                    # print(f"stepx = {self.stepx}")
                     self.move()
 
     def render(self, screen_in):
