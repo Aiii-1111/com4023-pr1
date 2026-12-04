@@ -2,6 +2,7 @@
 import pygame
 
 import barriers
+import bullet
 import config
 import invaders
 from player import Player
@@ -74,36 +75,6 @@ def game_loop():
 
     # Gameloop ----------------------------------
     while player.health > 0:
-        tickCount += 1
-        # fill screen and add text
-        screen.fill(BG_COLOUR)
-        screen.blit(lives_text, livestext_rect)
-        screen.blit(score_text, scoretext_rect)
-
-        # draw and move enemies
-        grid.render(screen)
-        grid.trigger_move(tickCount)
-        # check player bullet collisions
-        if player.bullets:
-            player.bullets.sprite.detect_collisions(grid.group)
-
-        # draw and move player
-        player.update(screen)
-
-        # draw and move bullets
-        if player.bullets:
-            player.bullets.sprite.update(screen)
-
-        # draw barriers
-        for b in barrier_list:
-            b.draw_barrier(surface=screen)
-            # detect player bullet collisions
-            if player.bullets:
-                player.bullets.sprite.detect_collisions(b.sub_blocks)
-
-        # render screen contents
-        pygame.display.update()
-        clock.tick(60)
         # handle quitting
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -112,6 +83,28 @@ def game_loop():
             if event.type == pygame.KEYDOWN:  # noqa: SIM102
                 if event.key == pygame.K_SPACE:
                     player.shoot()
+
+        tickCount += 1
+
+        # fill screen and add text
+        screen.fill(BG_COLOUR)
+        screen.blit(lives_text, livestext_rect)
+        screen.blit(score_text, scoretext_rect)
+
+        # update all objects
+        bullet.Bullet.detect_playerbullet_collisions(player, grid.group, barrier_list)
+        bullet.Bullet.update(screen)
+        grid.trigger_move(tickCount)
+        player.update(screen)  # also draws the player
+
+        # draw all objects
+        grid.render(screen)
+        for b in barrier_list:
+            b.draw_barrier(surface=screen)
+
+        # render screen contents
+        pygame.display.update()
+        clock.tick(60)
 
     show_game_over()
 

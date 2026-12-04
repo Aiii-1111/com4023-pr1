@@ -4,6 +4,10 @@ import config
 
 
 class Bullet(pygame.sprite.Sprite):
+    # keep track of all bullets
+    player_bullet = pygame.sprite.GroupSingle()
+    invader_bullets = pygame.sprite.Group()
+
     def __init__(self, x, y):
         super().__init__()
         # coordinates for initial position only
@@ -13,21 +17,46 @@ class Bullet(pygame.sprite.Sprite):
         self.colour = (255, 255, 0)
         self.rect = pygame.Rect(self.x, self.y, 5, 15)
 
-    def update(self, screen):
+    @classmethod
+    def update(cls, screen):
+
+        # player bullets
         # update position and draw to screen
-        self.rect.y -= self.speed
-        pygame.draw.rect(screen, self.colour, self.rect)
+        if cls.player_bullet.sprite:
+            bullet = cls.player_bullet.sprite
+            bullet.rect.y -= bullet.speed
+            pygame.draw.rect(screen, bullet.colour, bullet.rect)
 
-        # kill a bullet when it leaves the screen
-        if self.rect.y <= 0 or self.rect.y >= config.SCRN_HEIGHT:
-            self.kill()
+            # kill a bullet when it leaves the screen
+            if bullet.rect.y <= 0:
+                bullet.kill()
 
-    def detect_collisions(self, group):
-        hit_list = pygame.sprite.spritecollide(self, group, False)
-        if hit_list:
-            self.kill()
-            for obj in hit_list:
-                obj.take_damage()
-        print(hit_list)
+        # enemy bullets
+        # update and draw
+        for bullet in cls.invader_bullets.sprites():
+            bullet.rect.y += bullet.speed
+            pygame.draw.rect(screen, bullet.colour, bullet.rect)
 
-    # the bullet list is being stored in player.py
+            # kill bullet when it leaves the screen
+            if bullet.rect.y >= config.SCRN_HEIGHT:
+                bullet.kill()
+
+    @classmethod
+    def detect_playerbullet_collisions(
+        cls, player: pygame.sprite.Sprite, invaders: pygame.sprite.Group, barriers: list
+    ) -> None:
+        hits = []
+        # player bullets & invaders
+        hits.extend(
+            pygame.sprite.groupcollide(invaders, cls.player_bullet, False, True)
+        )
+        # player bullets & barriers
+        for barrier in barriers:
+            hits.extend(
+                pygame.sprite.groupcollide(
+                    barrier.sub_blocks, cls.player_bullet, False, True
+                )
+            )
+
+        for obj in hits:
+            obj.take_damage()
