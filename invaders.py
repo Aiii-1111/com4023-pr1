@@ -150,6 +150,8 @@ class Grid:
             self.speed += 1
 
     def move(self):
+        if len(self.group) < 30:
+            self.speed = self.speed * 2
         if (self.moveCount == 6) or (
             (self.moveCount - 6) % 12 == 0
         ):  ## Only when the invader reaches the edge will the group go down
@@ -171,7 +173,7 @@ class Grid:
         self.tick = tick
         match self.speed:
             case 1:
-                if self.tick % 65 == 0:
+                if self.tick % (65 // self.speed) == 0:
                     self.stepx += 0.5 * self.direction
                     # print(f"stepx = {self.stepx}")
                     self.move()

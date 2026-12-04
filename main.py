@@ -105,6 +105,8 @@ def game_loop():
         # render screen contents
         pygame.display.update()
         clock.tick(60)
+        if tickCount % 1 == 0:
+            player.shoot()
     show_game_over()
 
 
