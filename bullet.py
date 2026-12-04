@@ -43,13 +43,33 @@ class Bullet(pygame.sprite.Sprite):
 
     @classmethod
     def detect_playerbullet_collisions(
-        cls, player: pygame.sprite.Sprite, invaders: pygame.sprite.Group, barriers: list
+        cls, invaders: pygame.sprite.Group, barriers: list
     ) -> None:
         hits = []
         # player bullets & invaders
         hits.extend(
             pygame.sprite.groupcollide(invaders, cls.player_bullet, False, True)
         )
+        # player bullets & barriers
+        for barrier in barriers:
+            hits.extend(
+                pygame.sprite.groupcollide(
+                    barrier.sub_blocks, cls.player_bullet, False, True
+                )
+            )
+
+        for obj in hits:
+            obj.take_damage()
+
+    @classmethod
+    def detect_invaderbullet_collisions(
+        cls, player: pygame.sprite.Sprite, barriers: list
+    ) -> None:
+        hits = []
+
+        # player bullets & invaders
+        # hits.extend(pygame.sprite.spritecollide(player, cls.player_bullet, True))
+
         # player bullets & barriers
         for barrier in barriers:
             hits.extend(
