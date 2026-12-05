@@ -1,11 +1,12 @@
 import os
+from random import randint
 
 import numpy as np
 import pygame
 
 import config
-from random import randint
 from bullet import Bullet
+
 ROWS = config.INV_ROWS
 COLS = config.INV_COLS
 screen = pygame.display.set_mode((config.SCRN_WIDTH, config.SCRN_HEIGHT))
@@ -34,8 +35,6 @@ grid_x = (
 ) // 2  # middle of the grid is middle of the screen
 grid_y = int(config.SCRN_HEIGHT * 0.1)  # 10% down the screen
 
-# create a sprite group for all invaders
-
 
 class Invader(pygame.sprite.Sprite):
     def __init__(self, x, y, image_path, points):
@@ -49,8 +48,8 @@ class Invader(pygame.sprite.Sprite):
         self.points = points
 
     def set_pos(self, x, y):
-        self.x = (grid_x + x * (invader_w + gap_x))
-        self.y = (grid_y + y * (invader_h + gap_y))
+        self.x = grid_x + x * (invader_w + gap_x)
+        self.y = grid_y + y * (invader_h + gap_y)
 
     def render(self, screen_in):
         if not self.dead:
@@ -60,10 +59,10 @@ class Invader(pygame.sprite.Sprite):
     def take_damage(self):
         self.kill()
         self.dead = True
-        print("invader shot")
+
     def shoot(self):
         # only allow the enemies to shoot 3 bullets at a time
-        if (len(Bullet.invader_bullets) < 3):
+        if len(Bullet.invader_bullets) < 3:
             bullet_x = self.x + 8
             bullet_y = self.y - 10
             Bullet.invader_bullets.add(Bullet(bullet_x, bullet_y))
@@ -104,17 +103,14 @@ class Grid:
         for r in range(1):
             for c in range(COLS):
                 self.grid[r, c] = Invader3(c + self.stepx, r + self.stepy)
-                # self.grid[r, c].set_pos(c + self.stepx, r + self.stepy)
                 self.group.add(self.grid[r, c])
         for r in range(1, 3):
             for c in range(COLS):
                 self.grid[r, c] = Invader2(c + self.stepx, r + self.stepy)
-                # self.grid[r, c].set_pos(c + self.stepx, r + self.stepy)
                 self.group.add(self.grid[r, c])
         for r in range(3, 5):
             for c in range(COLS):
                 self.grid[r, c] = Invader1(c + self.stepx, r + self.stepy)
-                # self.grid[r, c].set_pos(c + self.stepx, r + self.stepy)
                 self.group.add(self.grid[r, c])
 
     def speedup(self):
@@ -125,7 +121,6 @@ class Grid:
 
     def move(self):
         if (len(self.group) < 30) and (self.speed != 2):
-            print("Speeding up")
             self.speed = self.speed * 2
         if (self.moveCount == 6) or (
             (self.moveCount - 6) % 12 == 0
@@ -141,22 +136,19 @@ class Grid:
             for c in range(COLS):
                 self.grid[r, c].set_pos(c + self.stepx, r + self.stepy)
         self.moveCount += 1
-        # print(f"move count is {self.moveCount}")
 
     def trigger_move(self, tick=0):
 
         self.tick = tick
         if self.tick % (65 // self.speed) == 0:
             self.stepx += 0.5 * self.direction
-                    # print(f"stepx = {self.stepx}")
             self.move()
+
     def trigger_shoot(self, tick=0):
-        # print(f"{self.tick}")
         self.tick = tick
         randomInteger = randint(0, len(self.group) - 1)
         randInvader = list(self.group)[randomInteger]
         if not (self.tick % 90):
-            print(f"In tick range {self.tick}")
             randInvader.shoot()
 
     def render_all(self, screen_in):
