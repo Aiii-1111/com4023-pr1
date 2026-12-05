@@ -66,6 +66,8 @@ class Bullet(pygame.sprite.Sprite):
         cls, player: pygame.sprite.Sprite, barriers: list
     ) -> None:
         hits = []
+        if pygame.sprite.spritecollide(player, cls.invader_bullets, True):
+            player.take_damage()
 
         # player bullets & invaders
         # hits.extend(pygame.sprite.spritecollide(player, cls.player_bullet, True))

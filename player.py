@@ -12,6 +12,7 @@ class Player(pygame.sprite.Sprite):
         self.y = config.SCRN_HEIGHT - 50
         self.speed = 2.5
         self.health = 3
+        self.rect = pygame.Rect(self.x, self.y, 50, 30)
 
     def move(self):
         # move based on player input
@@ -31,6 +32,7 @@ class Player(pygame.sprite.Sprite):
     def update(self, screen):
         # update position from player input
         self.move()
+        self.rect.topleft = (self.x, self.y)
 
         # draw player
         pygame.draw.rect(screen, config.SPRITE_COLOUR, (self.x, self.y, 50, 30))
@@ -40,3 +42,6 @@ class Player(pygame.sprite.Sprite):
         pygame.draw.rect(
             screen, config.SPRITE_COLOUR, (self.x + 23, self.y - 20, 4, 10)
         )
+        #allows player to take damage when hit by bullet
+    def take_damage(self):
+        self.health -= 1

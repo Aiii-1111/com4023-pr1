@@ -99,7 +99,7 @@ def game_loop():
 
         # detect collisions
         bullet.Bullet.detect_playerbullet_collisions(grid.group, barrier_list)
-        # bullet.Bullet.detect_invaderbullet_collisions(player, barrier_list)
+        bullet.Bullet.detect_invaderbullet_collisions(player, barrier_list)
 
         # draw all objects
         grid.render_all(screen)
