@@ -13,7 +13,7 @@ class Bullet(pygame.sprite.Sprite):
         # coordinates for initial position only
         self.x = x
         self.y = y
-        self.speed = 5
+        self.speed = 10
         self.colour = (255, 255, 0)
         self.rect = pygame.Rect(self.x, self.y, 5, 15)
 
@@ -66,17 +66,16 @@ class Bullet(pygame.sprite.Sprite):
         cls, player: pygame.sprite.Sprite, barriers: list
     ) -> None:
         hits = []
+
+        # invader bullets & player
         if pygame.sprite.spritecollide(player, cls.invader_bullets, True):
             player.take_damage()
 
-        # player bullets & invaders
-        # hits.extend(pygame.sprite.spritecollide(player, cls.player_bullet, True))
-
-        # player bullets & barriers
+        # invader bullets & barriers
         for barrier in barriers:
             hits.extend(
                 pygame.sprite.groupcollide(
-                    barrier.sub_blocks, cls.player_bullet, False, True
+                    barrier.sub_blocks, cls.invader_bullets, False, True
                 )
             )
 
