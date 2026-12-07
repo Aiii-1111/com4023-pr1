@@ -1,10 +1,10 @@
 # Imports --------------------------------------------------------------------------
 import pygame
 
-import barriers
 import bullet
 import config
 import invaders
+from barriers import Barrier
 from player import Player
 
 # Setup ------------------------------------------------------------------------------
@@ -69,7 +69,7 @@ def game_loop():
     barrier_y = SCRN_HEIGHT - 200
     barrier_list = []
     for i in range(4):
-        barrier_list.append(barriers.Barrier(x=barrier_x, y=barrier_y))
+        barrier_list.append(Barrier(x=barrier_x, y=barrier_y))
         barrier_list[i].new_barrier_cluster()
         barrier_x += SCRN_WIDTH / 5
 
@@ -99,7 +99,7 @@ def game_loop():
 
         # detect collisions
         bullet.Bullet.detect_playerbullet_collisions(grid.group, barrier_list)
-        # bullet.Bullet.detect_invaderbullet_collisions(player, barrier_list)
+        bullet.Bullet.detect_invaderbullet_collisions(player, barrier_list)
 
         # draw all objects
         grid.render_all(screen)
@@ -145,4 +145,5 @@ def restart():
     game_loop()
 
 
-game_loop()
+if __name__ == "__main__":
+    game_loop()
