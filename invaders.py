@@ -120,8 +120,12 @@ class Grid:
             self.speed += 1
 
     def move(self):
-        if (len(self.group) < 30) and (self.speed != 2):
-            self.speed = self.speed * 2
+        if (len(self.group) < 30) and (self.speed != 1.5):
+            if (len(self.group) < 15) and (self.speed != 2):
+                self.speed = (self.speed / 1.5) * 2
+            else:
+                self.speed = self.speed * 1.5
+
         if (self.moveCount == 6) or (
             (self.moveCount - 6) % 12 == 0
         ):  ## Only when the invader reaches the edge will the group go down
