@@ -53,9 +53,9 @@ def game_loop():
 
     # game setup ----------------------------------
     player = Player()
+    config.score = 0
 
-    # text setup
-    lives_text, livestext_rect, score_text, scoretext_rect = update_game_text(player, 0)
+
     tickCount = 0
 
     # initialise invaders grid
