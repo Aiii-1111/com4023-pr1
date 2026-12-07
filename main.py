@@ -1,6 +1,9 @@
 # Imports --------------------------------------------------------------------------
 import pygame
 
+pygame.init()
+pygame.mixer.init()
+
 import bullet
 import config
 import invaders
@@ -19,12 +22,17 @@ BG_COLOUR = "#191919"
 TEXT_COLOUR = "#F1E9DA"
 SPRITE_COLOUR = config.SPRITE_COLOUR
 
-# initialise pygame and screen
+# initialise screen
 pygame.init()
 pygame.display.set_caption("Space Invaders")
 clock = pygame.time.Clock()
 screen = pygame.display.set_mode((SCRN_WIDTH, SCRN_HEIGHT))
 screen.fill(BG_COLOUR)
+
+# set up bg music
+pygame.mixer.music.load("assets/sounds/Mass Destruction.mp3")
+pygame.mixer.music.set_volume(0.45)
+pygame.mixer.music.play(loops=-1, fade_ms=8000)
 
 # setting up text to show score & lives
 game_font_large = pygame.font.Font("assets/Silkscreen-Regular.ttf", 70)

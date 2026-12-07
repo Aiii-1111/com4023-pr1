@@ -3,6 +3,8 @@ import pygame
 block_size = 25
 barrier_blocks = pygame.sprite.Group()
 
+hit_sound = pygame.mixer.Sound("assets/sounds/barrier_hit.mp3")
+
 
 class BarrierBlock(pygame.sprite.Sprite):
     def __init__(self, x, y):
@@ -14,6 +16,7 @@ class BarrierBlock(pygame.sprite.Sprite):
 
     def take_damage(self):
         self.health -= 1
+        hit_sound.play()
         if self.health >= 1:
             self.image = pygame.image.load(
                 f"assets/barrierSprites/health{self.health}.png"
