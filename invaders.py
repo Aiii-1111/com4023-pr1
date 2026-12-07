@@ -57,6 +57,7 @@ class Invader(pygame.sprite.Sprite):
             screen_in.blit(self.image, self.rect)
 
     def take_damage(self):
+        config.score += self.points
         self.kill()
         self.dead = True
 
