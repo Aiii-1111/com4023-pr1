@@ -60,6 +60,7 @@ class Invader(pygame.sprite.Sprite):
 
     def take_damage(self):
         hit_sound.play()
+        config.score += self.points
         self.kill()
         self.dead = True
 
