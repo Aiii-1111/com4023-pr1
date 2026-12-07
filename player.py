@@ -1,35 +1,40 @@
 import pygame
 
+import bullet
 import config
-from bullet import Bullet
 
 
-class Player:
+class Player(pygame.sprite.Sprite):
     def __init__(self):
+        super().__init__()
+        # coordinates for initial position
         self.x = config.SCRN_WIDTH / 2
         self.y = config.SCRN_HEIGHT - 50
         self.speed = 2.5
-        self.bullets = []
+        self.health = 3
+        self.rect = pygame.Rect(self.x, self.y, 50, 30)
 
     def move(self):
+        # move based on player input
         keys = pygame.key.get_pressed()
         if keys[pygame.K_LEFT] and self.x > 0:
             self.x -= self.speed
-        if keys[pygame.K_RIGHT] and self.x < 750:
+        if keys[pygame.K_RIGHT] and self.x < config.SCRN_WIDTH - 50:
             self.x += self.speed
 
     def shoot(self):
-        bullet_x = self.x + 22
-        bullet_y = self.y - 20
-        self.bullets.append(Bullet(bullet_x, bullet_y))
+        # only allow the player to shoot one bullet at a time
+        if not bullet.Bullet.player_bullet:
+            bullet_x = self.x + 22
+            bullet_y = self.y - 20
+            bullet.Bullet.player_bullet.add(bullet.Bullet(bullet_x, bullet_y))
 
-    def update_bullets(self):
-        for bullet in self.bullets[:]:
-            bullet.move()
-            if bullet.y < -15:
-                self.bullets.remove(bullet)
+    def update(self, screen):
+        # update position from player input
+        self.move()
+        self.rect.topleft = (self.x, self.y)
 
-    def draw(self, screen):
+        # draw player
         pygame.draw.rect(screen, config.SPRITE_COLOUR, (self.x, self.y, 50, 30))
         pygame.draw.rect(
             screen, config.SPRITE_COLOUR, (self.x + 15, self.y - 10, 20, 10)
@@ -37,5 +42,6 @@ class Player:
         pygame.draw.rect(
             screen, config.SPRITE_COLOUR, (self.x + 23, self.y - 20, 4, 10)
         )
-        for bullet in self.bullets:
-            bullet.draw(screen)
+        #allows player to take damage when hit by bullet
+    def take_damage(self):
+        self.health -= 1

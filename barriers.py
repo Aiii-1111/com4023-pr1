@@ -14,18 +14,18 @@ class BarrierBlock(pygame.sprite.Sprite):
 
     def take_damage(self):
         self.health -= 1
+        if self.health >= 1:
+            self.image = pygame.image.load(
+                f"assets/barrierSprites/health{self.health}.png"
+            )
 
-        self.image = pygame.image.load(f"assets/barrierSprites/health{self.health}.png")
-
-        if self.health == 0:
+        elif self.health < 1:
             self.kill()
-            print("block destroyed")
 
 
 class Barrier:
     # barriers made up of several "blocks" made using the pygame sprite class
     def __init__(self, x: int, y: int):
-        # self.group =
         # coordinates for the bottom left corner of a whole barrier cluster
         self.__x_anchor = x
         self.__y_anchor = y
@@ -49,7 +49,6 @@ class Barrier:
             for x in range(len(self.shape[y])):
                 if self.shape[y][x]:
                     new_block = BarrierBlock(rect_x, rect_y)
-                    # self.sub_blocks.append(new_block)
                     self.sub_blocks.add(new_block)
                 rect_x += block_size
 
