@@ -149,13 +149,43 @@ def game_over_scrn():
                 pygame.quit()
             if event.type == pygame.KEYDOWN:
                 gameover = False
-    restart()
+                if event.key == pygame.K_RETURN:
+                    home_scrn()
+                else:
+                    game_loop()
 
 
-# reset all text/ variables & restart game_loop
-def restart():
+# home screen from when the game first runs
+def home_scrn():
+    title_text = game_font_large.render(
+        "SPACE INVADERS\n", True, TEXT_COLOUR, BG_COLOUR
+    )
+    titletext_rect = title_text.get_rect()
+    titletext_rect.center = (int(SCRN_WIDTH / 2), int(SCRN_HEIGHT / 2))
+
+    start_text = game_font_regular.render(
+        "\npress any key to begin", True, TEXT_COLOUR, BG_COLOUR
+    )
+    starttext_rect = start_text.get_rect()
+    starttext_rect.center = (int(SCRN_WIDTH / 2), int(SCRN_HEIGHT / 2) + 100)
+
+    home_scrn = True
+
+    while home_scrn:
+        screen.fill(BG_COLOUR)
+        screen.blit(title_text, titletext_rect)
+        screen.blit(start_text, starttext_rect)
+
+        pygame.display.update()
+
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                pygame.quit()
+            if event.type == pygame.KEYDOWN:
+                home_scrn = False
+
     game_loop()
 
 
 if __name__ == "__main__":
-    game_loop()
+    home_scrn()
