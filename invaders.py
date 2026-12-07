@@ -35,6 +35,8 @@ grid_x = (
 ) // 2  # middle of the grid is middle of the screen
 grid_y = int(config.SCRN_HEIGHT * 0.1)  # 10% down the screen
 
+hit_sound = pygame.mixer.Sound("assets/sounds/invader_death.mp3")
+
 
 class Invader(pygame.sprite.Sprite):
     def __init__(self, x, y, image_path, points):
@@ -57,6 +59,7 @@ class Invader(pygame.sprite.Sprite):
             screen_in.blit(self.image, self.rect)
 
     def take_damage(self):
+        hit_sound.play()
         self.kill()
         self.dead = True
 
