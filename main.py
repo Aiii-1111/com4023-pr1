@@ -37,18 +37,15 @@ def update_game_text(player, score):
         f"Lives: {player.health}", True, TEXT_COLOUR, BG_COLOUR
     )
     livestext_rect = lives_text.get_rect()
-    livestext_rect.center = (TEXT_HORIZ_PADDING, TEXT_VERT_PADDING)
+    livestext_rect.center = (SCRN_WIDTH - TEXT_HORIZ_PADDING, TEXT_VERT_PADDING)
 
     score_text = game_font_regular.render(
         f"Score: {score}", True, TEXT_COLOUR, BG_COLOUR
     )
     scoretext_rect = score_text.get_rect()
-    scoretext_rect.center = (SCRN_WIDTH - TEXT_HORIZ_PADDING, TEXT_VERT_PADDING)
+    scoretext_rect.center = (TEXT_HORIZ_PADDING, TEXT_VERT_PADDING)
 
     return lives_text, livestext_rect, score_text, scoretext_rect
-
-
-pygame.display.update()
 
 
 # Game methods ------------------------------------------------------------------------------
@@ -56,9 +53,9 @@ def game_loop():
 
     # game setup ----------------------------------
     player = Player()
+    config.score = 0
 
-    # text setup
-    lives_text, livestext_rect, score_text, scoretext_rect = update_game_text(player, 0)
+
     tickCount = 0
 
     # initialise invaders grid
@@ -88,8 +85,9 @@ def game_loop():
 
         # fill screen and add text
         screen.fill(BG_COLOUR)
-        screen.blit(lives_text, livestext_rect)
-        screen.blit(score_text, scoretext_rect)
+        lives_text, livestext_rect, score_text, scoretext_rect = update_game_text(
+            player, config.score
+        )
 
         # update all objects
         bullet.Bullet.update(screen)
@@ -106,20 +104,26 @@ def game_loop():
         for b in barrier_list:
             b.draw_barrier(surface=screen)
 
+        screen.blit(lives_text, livestext_rect)
+        screen.blit(score_text, scoretext_rect)
+
         # render screen contents
         pygame.display.update()
         clock.tick(60)
-    show_game_over()
+    game_over_scrn()
 
 
 # create text saying "GAME OVER" & allow retry
-def show_game_over():
+def game_over_scrn():
     gameover_text = game_font_large.render("GAME OVER\n", True, TEXT_COLOUR, BG_COLOUR)
     gameover_rect = gameover_text.get_rect()
     gameover_rect.center = (int(SCRN_WIDTH / 2), int(SCRN_HEIGHT / 2))
 
     restart_text = game_font_regular.render(
-        "\npress any key to retry", True, TEXT_COLOUR, BG_COLOUR
+        f"\nyour score was: {config.score}\npress enter key to exit\npress any other key to retry",
+        True,
+        TEXT_COLOUR,
+        BG_COLOUR,
     )
     restartext_rect = restart_text.get_rect()
     restartext_rect.center = (int(SCRN_WIDTH / 2), int(SCRN_HEIGHT / 2) + 100)
