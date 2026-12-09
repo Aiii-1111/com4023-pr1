@@ -99,8 +99,10 @@ def game_loop():
 
         # update all objects
         bullet.Bullet.update(screen)
-        grid.trigger_move(tickCount)
-        grid.trigger_shoot(tickCount)
+
+        grid.run(screen, tickCount)
+
+
         player.update(screen)  # also draws the player
         powerups.spawn_powerup(tickCount)
         powerups.check_powerup_expiry(player)

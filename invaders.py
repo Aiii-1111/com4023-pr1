@@ -90,31 +90,43 @@ class Invader3(Invader):
         self.rect = self.image.get_rect()
 
 
-# special invader that give 150 points when shot
-class Spaceship(Invader):
-    def __init__(self, x=50, y=50, image="assets/Invaders/ship.png", points=150):
-        super().__init__(x, y, image)
-        self.points = points
+class Boss(Invader):
+    def __init__(
+        self, x=-900, y=80, image_path="assets/Invaders/invaderBoss.png", points=100
+    ):
+        super().__init__(x, y, image_path, points)
+        self.direction = 1
+        self.rect = self.image.get_rect()
+
+    def move(self):
+        self.x += self.direction * 3
+        if self.x >= 2000 or self.x <= -1000:
+            self.direction = self.direction * -1
 
 
 class Grid:
     def __init__(self):
         self.direction = 1
         self.speed = 1
-        self.stepx = -0.1
-        self.stepy = 0
+        self.stepx = 0.1
+        self.stepy = 0.6
+
         self.tick = 0
         self.moveCount = 0
         self.grid = np.empty((ROWS, COLS), dtype=object)
         self.group = pygame.sprite.Group()
         self.max_bullets = 0
-        self.spaceship = pygame.sprite.GroupSingle()
+        self.boss = Boss()
 
         self.new_wave()
 
     def move(self):
-        if (len(self.group) < 30) and (self.speed != 2):
-            self.speed = self.speed * 2
+        if (len(self.group) < 30) and (self.speed != 1.5):
+            if (len(self.group) < 15) and (self.speed != 2):
+                self.speed = (self.speed / 1.5) * 2
+            else:
+                self.speed = self.speed * 1.5
+
         if (self.moveCount == 6) or (
             (self.moveCount - 6) % 12 == 0
         ):  ## Only when the invader reaches the edge will the group go down
@@ -128,13 +140,17 @@ class Grid:
         for r in range(ROWS):
             for c in range(COLS):
                 self.grid[r, c].set_pos(c + self.stepx, r + self.stepy)
+
         self.moveCount += 1
 
     def new_wave(self):
+        self.moveCount = 0
         self.max_bullets += 1
+        self.direction = 1
         self.grid = np.empty((ROWS, COLS), dtype=object)
-        self.stepx = -0.1
-        self.stepy = 0
+        self.stepx = 0.1
+        self.stepy = 0.6
+        self.group.add(self.boss)
 
         # place invaders inside grid
         for r in range(1):
@@ -158,6 +174,7 @@ class Grid:
             if self.tick % (65 // self.speed) == 0:
                 self.stepx += 0.5 * self.direction
                 self.move()
+            self.boss.move()
 
     def trigger_shoot(self, tick=0):
         self.tick = tick
@@ -170,3 +187,9 @@ class Grid:
         for a in self.grid:
             for b in a:
                 b.render(screen_in)
+        self.boss.render(screen_in)
+
+    def run(self, screen, tickCount):
+        self.trigger_move(tickCount)
+        self.trigger_shoot(tickCount)
+        self.render_all(screen)
