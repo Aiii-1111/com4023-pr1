@@ -90,38 +90,27 @@ class Invader3(Invader):
         self.rect = self.image.get_rect()
 
 
+# special invader that give 150 points when shot
+class Spaceship(Invader):
+    def __init__(self, x=50, y=50, image="assets/Invaders/ship.png", points=150):
+        super().__init__(x, y, image)
+        self.points = points
+
+
 class Grid:
     def __init__(self):
         self.direction = 1
         self.speed = 1
         self.stepx = -0.1
-        self.stepy = (
-            1  ## I am moving this down one just because the grid starts too high
-        )
+        self.stepy = 0
         self.tick = 0
         self.moveCount = 0
         self.grid = np.empty((ROWS, COLS), dtype=object)
         self.group = pygame.sprite.Group()
+        self.max_bullets = 0
+        self.spaceship = pygame.sprite.GroupSingle()
 
-        # place invaders inside grid
-        for r in range(1):
-            for c in range(COLS):
-                self.grid[r, c] = Invader3(c + self.stepx, r + self.stepy)
-                self.group.add(self.grid[r, c])
-        for r in range(1, 3):
-            for c in range(COLS):
-                self.grid[r, c] = Invader2(c + self.stepx, r + self.stepy)
-                self.group.add(self.grid[r, c])
-        for r in range(3, 5):
-            for c in range(COLS):
-                self.grid[r, c] = Invader1(c + self.stepx, r + self.stepy)
-                self.group.add(self.grid[r, c])
-
-    def speedup(self):
-        if self.speed >= 3:
-            self.speed = 3
-        else:
-            self.speed += 1
+        self.new_wave()
 
     def move(self):
         if (len(self.group) < 30) and (self.speed != 2):
@@ -141,18 +130,40 @@ class Grid:
                 self.grid[r, c].set_pos(c + self.stepx, r + self.stepy)
         self.moveCount += 1
 
-    def trigger_move(self, tick=0):
+    def new_wave(self):
+        self.max_bullets += 1
+        self.grid = np.empty((ROWS, COLS), dtype=object)
+        self.stepx = -0.1
+        self.stepy = 0
 
-        self.tick = tick
-        if self.tick % (65 // self.speed) == 0:
-            self.stepx += 0.5 * self.direction
-            self.move()
+        # place invaders inside grid
+        for r in range(1):
+            for c in range(COLS):
+                self.grid[r, c] = Invader3(c + self.stepx, r + self.stepy)
+                self.group.add(self.grid[r, c])
+        for r in range(1, 3):
+            for c in range(COLS):
+                self.grid[r, c] = Invader2(c + self.stepx, r + self.stepy)
+                self.group.add(self.grid[r, c])
+        for r in range(3, 5):
+            for c in range(COLS):
+                self.grid[r, c] = Invader1(c + self.stepx, r + self.stepy)
+                self.group.add(self.grid[r, c])
+
+    def trigger_move(self, tick=0):
+        if len(self.group) < 1:
+            self.new_wave()
+        else:
+            self.tick = tick
+            if self.tick % (65 // self.speed) == 0:
+                self.stepx += 0.5 * self.direction
+                self.move()
 
     def trigger_shoot(self, tick=0):
         self.tick = tick
-        randomInteger = randint(0, len(self.group) - 1)
-        randInvader = list(self.group)[randomInteger]
         if not (self.tick % 90):
+            randomInteger = randint(0, len(self.group) - 1)
+            randInvader = list(self.group)[randomInteger]
             randInvader.shoot()
 
     def render_all(self, screen_in):
