@@ -46,6 +46,16 @@ class PowerupManager:
             powerup.draw_powerup(surface)
 
 
+class SpeedUp(Powerup):
+    def __init__(self, x, color="#ff0000"):
+        super().__init__(x=x, color=color)
+
+    def on_collide(self, player):
+        player.speed = 5
+        # remove from active powerups
+        super().on_collide()
+
+
 class HealthUp(Powerup):
     def __init__(self, x, color="#00FFFF"):
         super().__init__(x=x, color=color)
