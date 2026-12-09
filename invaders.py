@@ -91,7 +91,7 @@ class Invader3(Invader):
         self.rect = self.image.get_rect()
 
 class Boss(pygame.sprite.Sprite):
-    def __init__(self, x=-100, y=80, image_path="assets/Invaders/invaderBoss.png", points=100):
+    def __init__(self, x=-900, y=80, image_path="assets/Invaders/invaderBoss.png", points=100):
         super().__init__()
         self.direction = 1
         self.dead = False
@@ -120,7 +120,7 @@ class Boss(pygame.sprite.Sprite):
             bullet_y = self.y - 10
             Bullet.invader_bullets.add(Bullet(bullet_x, bullet_y))
     def move(self):
-        self.x += self.direction * 1
+        self.x += self.direction * 3
         if self.x >= 2000 or self.x <= -1000:
             self.direction = self.direction * -1
 
