@@ -97,6 +97,7 @@ def game_loop():
             grid = invaders.Grid()
         grid.run(screen, tickCount)
 
+
         player.update(screen)  # also draws the player
 
         # detect collisions

@@ -50,6 +50,7 @@ class Invader(pygame.sprite.Sprite):
     def set_pos(self, x, y):
         self.x = grid_x + x * (invader_w + gap_x)
         self.y = grid_y + y * (invader_h + gap_y)
+        # print(self.x, self.y)
 
     def render(self, screen_in):
         if not self.dead:
@@ -85,9 +86,42 @@ class Invader3(Invader):
         super().__init__(x, y, image, points)
         self.rect = self.image.get_rect()
 
-# class Boss(Invader):
-#     def __init__(self):
-#         super().__init__(image="assets/Invaders/enemyBoss.png"):
+class Boss(pygame.sprite.Sprite):
+    def __init__(self, x=-900, y=80, image_path="assets/Invaders/invaderBoss.png", points=100):
+        super().__init__()
+        self.direction = 1
+        self.dead = False
+        self.image = pygame.transform.scale(
+            pygame.image.load(os.path.join(image_path)), (42, 42)
+        )
+        self.rect = self.image.get_rect()
+        self.points = points
+        self.x = x
+        self.y = y
+    def render(self, screen_in):
+        if not self.dead:
+            self.rect.center = (self.x, self.y)
+            screen_in.blit(self.image, self.rect)
+            # pygame.draw.circle(screen_in, (255,255,255), (self.x, self.y), 20)
+
+    def take_damage(self):
+        self.kill()
+        self.dead = True
+
+    def shoot(self):
+        # only allow the enemies to shoot 3 bullets at a time
+        if len(Bullet.invader_bullets) < 3:
+            bullet_x = self.x + 8
+            bullet_y = self.y - 10
+            Bullet.invader_bullets.add(Bullet(bullet_x, bullet_y))
+    def move(self):
+        self.x += self.direction * 3
+        if self.x >= 2000 or self.x <= -1000:
+            self.direction = self.direction * -1
+
+        # print("Current boss pos:", self.x, self.y)
+
+
 
 
 class Grid:
@@ -96,8 +130,9 @@ class Grid:
         self.speed = 1
         self.stepx = 0.1
         self.stepy = (
-            1  ## I am moving this down one just because the grid starts too high
+            0.6  ## I am moving this down one just because the grid starts too high
         )
+
         self.tick = 0
         self.moveCount = 0
         self.grid = np.empty((ROWS, COLS), dtype=object)
@@ -116,6 +151,9 @@ class Grid:
             for c in range(COLS):
                 self.grid[r, c] = Invader1(c + self.stepx, r + self.stepy)
                 self.group.add(self.grid[r, c])
+        self.boss = Boss()
+        self.group.add(self.boss)
+
 
     def speedup(self):
         if self.speed >= 3:
@@ -143,7 +181,13 @@ class Grid:
         for r in range(ROWS):
             for c in range(COLS):
                 self.grid[r, c].set_pos(c + self.stepx, r + self.stepy)
+                # print(c + self.stepx)
+                # print(r + self.stepy)
         self.moveCount += 1
+
+
+        ## move the boss
+
 
     def trigger_move(self, tick=0):
 
@@ -151,6 +195,7 @@ class Grid:
         if self.tick % (65 // self.speed) == 0:
             self.stepx += 0.5 * self.direction
             self.move()
+        self.boss.move()
 
     def trigger_shoot(self, tick=0):
         self.tick = tick
@@ -163,6 +208,7 @@ class Grid:
         for a in self.grid:
             for b in a:
                 b.render(screen_in)
+        self.boss.render(screen_in)
     def run(self, screen, tickCount):
         self.trigger_move(tickCount)
         self.trigger_shoot(tickCount)
