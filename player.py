@@ -3,6 +3,8 @@ import pygame
 import bullet
 import config
 
+hit_sound = pygame.mixer.Sound("assets/sounds/oof.mp3")
+
 
 class Player(pygame.sprite.Sprite):
     def __init__(self):
@@ -42,6 +44,8 @@ class Player(pygame.sprite.Sprite):
         pygame.draw.rect(
             screen, config.SPRITE_COLOUR, (self.x + 23, self.y - 20, 4, 10)
         )
-        #allows player to take damage when hit by bullet
+        # allows player to take damage when hit by bullet
+
     def take_damage(self):
+        hit_sound.play()
         self.health -= 1
