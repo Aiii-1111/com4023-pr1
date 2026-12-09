@@ -159,3 +159,7 @@ class Grid:
         for a in self.grid:
             for b in a:
                 b.render(screen_in)
+    def run(self, screen, tickCount):
+        self.trigger_move(tickCount)
+        self.trigger_shoot(tickCount)
+        self.render_all(screen)

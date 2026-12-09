@@ -93,8 +93,10 @@ def game_loop():
 
         # update all objects
         bullet.Bullet.update(screen)
-        grid.trigger_move(tickCount)
-        grid.trigger_shoot(tickCount)
+        if len(grid.group) <= 0:
+            grid = invaders.Grid()
+        grid.run(screen, tickCount)
+
         player.update(screen)  # also draws the player
 
         # detect collisions
@@ -102,7 +104,8 @@ def game_loop():
         bullet.Bullet.detect_invaderbullet_collisions(player, barrier_list)
 
         # draw all objects
-        grid.render_all(screen)
+
+
         for b in barrier_list:
             b.draw_barrier(surface=screen)
 
