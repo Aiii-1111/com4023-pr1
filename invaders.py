@@ -91,7 +91,7 @@ class Invader3(Invader):
         self.rect = self.image.get_rect()
 
 class Boss(pygame.sprite.Sprite):
-    def __init__(self, x=-900, y=80, image_path="assets/Invaders/invaderBoss.png", points=100):
+    def __init__(self, x=-100, y=80, image_path="assets/Invaders/invaderBoss.png", points=100):
         super().__init__()
         self.direction = 1
         self.dead = False
@@ -119,7 +119,7 @@ class Boss(pygame.sprite.Sprite):
             bullet_y = self.y - 10
             Bullet.invader_bullets.add(Bullet(bullet_x, bullet_y))
     def move(self):
-        self.x += self.direction * 3
+        self.x += self.direction * 1
         if self.x >= 2000 or self.x <= -1000:
             self.direction = self.direction * -1
 
@@ -128,11 +128,7 @@ class Boss(pygame.sprite.Sprite):
 
 
 
-# special invader that give 150 points when shot
-class Spaceship(Invader):
-    def __init__(self, x=50, y=50, image="assets/Invaders/ship.png", points=150):
-        super().__init__(x, y, image)
-        self.points = points
+
 
 
 class Grid:
@@ -149,7 +145,7 @@ class Grid:
         self.grid = np.empty((ROWS, COLS), dtype=object)
         self.group = pygame.sprite.Group()
         self.max_bullets = 0
-        self.spaceship = pygame.sprite.GroupSingle()
+        self.boss = Boss()
 
         self.new_wave()
 
@@ -181,7 +177,8 @@ class Grid:
         self.max_bullets += 1
         self.grid = np.empty((ROWS, COLS), dtype=object)
         self.stepx = -0.1
-        self.stepy = 0
+        self.stepy = 0.6
+        self.group.add(self.boss)
 
         # place invaders inside grid
         for r in range(1):
@@ -205,6 +202,7 @@ class Grid:
             if self.tick % (65 // self.speed) == 0:
                 self.stepx += 0.5 * self.direction
                 self.move()
+            self.boss.move()
 
     def trigger_shoot(self, tick=0):
         self.tick = tick

@@ -99,8 +99,7 @@ def game_loop():
 
         # update all objects
         bullet.Bullet.update(screen)
-        if len(grid.group) <= 0:
-            grid = invaders.Grid()
+
         grid.run(screen, tickCount)
 
 
