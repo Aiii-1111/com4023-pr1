@@ -228,6 +228,8 @@ class Grid:
         self.trigger_move(tickCount)
         self.trigger_shoot(tickCount)
         self.render_all(screen)
+        # if tickCount == 1600:
+        #     self.group.empty()
         # keys = pygame.key.get_pressed()
         # if keys[pygame.K_r]:
             # self.group.empty()
