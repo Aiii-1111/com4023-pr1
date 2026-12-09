@@ -124,6 +124,9 @@ def game_loop():
         # render screen contents
         pygame.display.update()
         clock.tick(60)
+        if grid.stepy > 8:
+            grid.new_wave()
+            player.take_damage()
     game_over_scrn()
 
 
