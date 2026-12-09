@@ -109,6 +109,7 @@ class Boss(pygame.sprite.Sprite):
             # pygame.draw.circle(screen_in, (255,255,255), (self.x, self.y), 20)
 
     def take_damage(self):
+        config.score += self.points
         self.kill()
         self.dead = True
 
