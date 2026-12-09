@@ -175,6 +175,7 @@ class Grid:
         self.moveCount += 1
 
     def new_wave(self):
+        self.group.empty()
         self.moveCount = 0
         self.max_bullets += 1
         self.direction = 1
