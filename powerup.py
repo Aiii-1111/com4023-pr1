@@ -1,3 +1,5 @@
+import random
+
 import pygame
 
 import config
@@ -22,6 +24,26 @@ class Powerup(pygame.sprite.Sprite):
             self.kill()
         else:
             self.rect.y += self.speed
+
+
+class PowerupManager:
+    all_active_powerups = pygame.sprite.Group()
+    # powerup_ids = (1, 2)
+
+    @classmethod
+    def spawn_powerup(cls, ticks):
+        if ticks % 1200 == 0:
+            # generate x spawn pos
+            x = random.randint(50, config.SCRN_WIDTH - 50)
+            # spawn powerup based on id
+            cls.all_active_powerups.add(HealthUp(x))
+
+    @classmethod
+    def update_all(cls, surface):
+        # update and draw powerups
+        for powerup in cls.all_active_powerups:
+            powerup.update_position()
+            powerup.draw_powerup(surface)
 
 
 class HealthUp(Powerup):
