@@ -175,11 +175,15 @@ class Grid:
         self.moveCount += 1
 
     def new_wave(self):
+        self.moveCount = 0
         self.max_bullets += 1
+        self.direction = 1
         self.grid = np.empty((ROWS, COLS), dtype=object)
-        self.stepx = -0.1
+        self.stepx = 0.1
         self.stepy = 0.6
         self.group.add(self.boss)
+
+
 
         # place invaders inside grid
         for r in range(1):
@@ -205,6 +209,9 @@ class Grid:
                 self.move()
             self.boss.move()
 
+
+
+
     def trigger_shoot(self, tick=0):
         self.tick = tick
         if not (self.tick % 90):
@@ -221,3 +228,6 @@ class Grid:
         self.trigger_move(tickCount)
         self.trigger_shoot(tickCount)
         self.render_all(screen)
+        # keys = pygame.key.get_pressed()
+        # if keys[pygame.K_r]:
+            # self.group.empty()
