@@ -7,6 +7,7 @@ pygame.mixer.init()
 import bullet
 import config
 import invaders
+import powerup
 from barriers import Barrier
 from player import Player
 
@@ -23,7 +24,6 @@ TEXT_COLOUR = "#F1E9DA"
 SPRITE_COLOUR = config.SPRITE_COLOUR
 
 # initialise screen
-pygame.init()
 pygame.display.set_caption("Space Invaders")
 clock = pygame.time.Clock()
 screen = pygame.display.set_mode((SCRN_WIDTH, SCRN_HEIGHT))
@@ -63,7 +63,7 @@ def game_loop():
     player = Player()
     config.score = 0
 
-
+    powerups = powerup.PowerupManager()
     tickCount = 0
 
     # initialise invaders grid
@@ -102,13 +102,17 @@ def game_loop():
         grid.trigger_move(tickCount)
         grid.trigger_shoot(tickCount)
         player.update(screen)  # also draws the player
+        powerups.spawn_powerup(tickCount)
+        powerups.check_powerup_expiry(player)
 
         # detect collisions
         bullet.Bullet.detect_playerbullet_collisions(grid.group, barrier_list)
         bullet.Bullet.detect_invaderbullet_collisions(player, barrier_list)
+        powerups.detect_collisions(player)
 
         # draw all objects
         grid.render_all(screen)
+        powerups.update_all(screen)
         for b in barrier_list:
             b.draw_barrier(surface=screen)
 
