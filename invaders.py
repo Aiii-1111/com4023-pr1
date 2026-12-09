@@ -85,6 +85,10 @@ class Invader3(Invader):
         super().__init__(x, y, image, points)
         self.rect = self.image.get_rect()
 
+# class Boss(Invader):
+#     def __init__(self):
+#         super().__init__(image="assets/Invaders/enemyBoss.png"):
+
 
 class Grid:
     def __init__(self):
